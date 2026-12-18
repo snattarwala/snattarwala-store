@@ -1,0 +1,5 @@
+import { PostEditor } from "@/components/admin/blog/post-editor"
+
+export default function NewBlogPostPage() {
+  return <PostEditor />
+}
