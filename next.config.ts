@@ -8,13 +8,13 @@ const isDev = process.env.NODE_ENV !== "production";
 // embeds, and product images/videos that may be hosted on any HTTPS origin.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://*.razorpay.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://*.razorpay.com https://www.googletagmanager.com https://*.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' blob: https:",
   `connect-src 'self' https: wss:${isDev ? " ws:" : ""}`,
-  "frame-src 'self' https://*.razorpay.com https://maps.google.com https://www.google.com",
+  "frame-src 'self' https://www.googletagmanager.com https://*.razorpay.com https://maps.google.com https://www.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

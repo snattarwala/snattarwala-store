@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { Chatbot } from "@/components/chat/chatbot";
 import { CartProvider } from "@/hooks/use-cart";
@@ -58,6 +59,10 @@ export const viewport: Viewport = {
 
 // LocalBusiness structured data, using only details already shown on the Contact page.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://snattarwala.in";
+// Google Tag Manager (GA4 is configured inside GTM). Only loaded in production
+// so local development doesn't pollute analytics.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MRBX9M5D";
+const loadGtm = process.env.NODE_ENV === "production" && Boolean(GTM_ID);
 const HOURS = [
   { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "21:00" },
   { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "11:00", closes: "19:00" },
@@ -183,6 +188,7 @@ export default function RootLayout({
           }}
         />
       </head>
+      {loadGtm && <GoogleTagManager gtmId={GTM_ID} />}
       <body suppressHydrationWarning className="min-h-full flex flex-col font-sans">
         <script
           type="application/ld+json"
