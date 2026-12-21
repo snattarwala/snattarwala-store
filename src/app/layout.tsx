@@ -61,7 +61,7 @@ export const viewport: Viewport = {
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://snattarwala.in";
 // Google Tag Manager (GA4 is configured inside GTM). Only loaded in production
 // so local development doesn't pollute analytics.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MRBX9M5D";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const loadGtm = process.env.NODE_ENV === "production" && Boolean(GTM_ID);
 const HOURS = [
   { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "21:00" },
@@ -188,7 +188,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      {loadGtm && <GoogleTagManager gtmId={GTM_ID} />}
+      {loadGtm && GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body suppressHydrationWarning className="min-h-full flex flex-col font-sans">
         <script
           type="application/ld+json"
